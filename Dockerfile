@@ -12,7 +12,7 @@
 #   docker buildx build --platform linux/amd64,linux/arm64 \
 #     --build-arg VERSION=0.1.0-alpha.8 -t fedoroff/code-ranker .
 
-FROM debian:bookworm-slim AS downloader
+FROM debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818 AS downloader
 
 ARG VERSION
 ARG TARGETARCH
@@ -29,7 +29,7 @@ RUN case "$TARGETARCH" in \
     curl -fsSL "https://github.com/code-ranker-com/code-ranker/releases/download/v${VERSION}/code-ranker-${RUST_ARCH}.tar.xz" | tar -xJC /tmp && \
     install -m 0755 "/tmp/code-ranker-${RUST_ARCH}/code-ranker" /usr/local/bin/code-ranker
 
-FROM gcr.io/distroless/cc-debian12
+FROM gcr.io/distroless/cc-debian12:latest@sha256:e8e7ee4b8b106d4c5fde9e422a321b2b8a2d5cca546c97adcce927f3e1d36e36
 
 LABEL org.opencontainers.image.source="https://github.com/code-ranker-com/code-ranker"
 LABEL org.opencontainers.image.description="Polyglot structural-analysis platform"

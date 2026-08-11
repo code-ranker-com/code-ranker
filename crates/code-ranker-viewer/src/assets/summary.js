@@ -141,7 +141,7 @@ function buildSummary() {
   const rowRecord = (label, b, a, opts = {}) => {
     const tipAttr = opts.tip ? ` data-tip="${escAttr(opts.tip)}"` : '';
     const fAttr   = opts.formula ? ` data-tip-formula="${escAttr(opts.formula)}"` : '';
-    const html = `<tr><td class="metric-cell"${tipAttr}${fAttr}>${label}</td>${valueCellsHTML(b, a, opts)}</tr>`;
+    const html = `<tr><td class="metric-cell"${tipAttr}${fAttr}>${escHtml(label)}</td>${valueCellsHTML(b, a, opts)}</tr>`;
     const bn = typeof b === 'number' ? b : null;
     const an = isReview ? null : (typeof a === 'number' ? a : null);
     const delta = bn != null && an != null ? an - bn : null;

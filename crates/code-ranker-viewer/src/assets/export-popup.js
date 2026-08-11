@@ -103,11 +103,11 @@ function openExportPopup(level, restore) {
 
     const sortOptions = sortMetrics.map(m => {
       const label = m === 'cycle' ? 'in a cycle' : attrShort(level, m);
-      return `<option value="${m}">${label}</option>`;
+      return `<option value="${escAttr(m)}">${escHtml(label)}</option>`;
     }).join('');
 
     const principleBtns = principles.map(p =>
-      `<button class="exp-principle-btn" data-principle="${p.id}">${p.label}<span class="exp-principle-count"></span></button>`
+      `<button class="exp-principle-btn" data-principle="${escAttr(p.id)}">${escHtml(p.label)}<span class="exp-principle-count"></span></button>`
     ).join('');
 
     overlay = document.createElement('div');
@@ -380,7 +380,11 @@ function openExportPopup(level, restore) {
     ta.value = parts.join('\n\n');
     const preview = document.getElementById('export-preview');
     if (preview && typeof window.snarkdown === 'function') {
-      preview.innerHTML = window.snarkdown(ta.value);
+      // snarkdown passes raw HTML / javascript: links straight through, and the
+      // markdown source is built from snapshot data (principle title/prompt) — a
+      // fork-PR author's data, not ours — so sanitize the rendered HTML before
+      // it hits innerHTML (see utils.js — sanitizeHtml).
+      preview.innerHTML = sanitizeHtml(window.snarkdown(ta.value));
     }
     epWriteUrl();
   };

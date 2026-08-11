@@ -69,7 +69,7 @@ function buildModalContent(node, level) {
         (formula ? ` data-tip-formula="${tipAttr(formula)}"` : '') +
         (calc    ? ` data-tip-calc="${tipAttr(calc)}"` : '')
       : '';
-    cur.rows.push(`<tr${attr}><td class="nm-key">${label}</td><td class="nm-val">${v}</td></tr>`);
+    cur.rows.push(`<tr${attr}><td class="nm-key">${escHtml(label)}</td><td class="nm-val">${escHtml(v)}</td></tr>`);
   };
 
   // A plain row with no schema lookup (for id, path, source — structural fields).

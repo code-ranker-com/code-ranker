@@ -55,3 +55,30 @@ function escHtml(s) {
 function escAttr(s) {
   return escHtml(s).replace(/"/g,'&quot;');
 }
+
+// Sanitize snapshot-derived HTML before it is set via innerHTML (currently: the
+// snarkdown-rendered Prompt-Generator preview — see export-popup.js). snarkdown
+// passes raw HTML and `javascript:`/`data:` links straight through, and the
+// markdown source includes principle title/prompt text from the snapshot (data
+// a fork-PR author controls) — so the *rendered* HTML needs its own scrub even
+// though the report itself already runs on an isolated, cookie-less origin.
+// Built on an inert <template>: setting `.innerHTML` there parses markup WITHOUT
+// executing scripts or fetching resources (the content never attaches to a
+// document), so walking/stripping it here is safe.
+function sanitizeHtml(html) {
+  const t = document.createElement('template');
+  t.innerHTML = html;
+  t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base').forEach(e => e.remove());
+  t.content.querySelectorAll('*').forEach(el => {
+    [...el.attributes].forEach(a => {
+      const n = a.name.toLowerCase();
+      const v = a.value.replace(/\s+/g, '').toLowerCase();
+      if (n.startsWith('on')) el.removeAttribute(a.name);
+      if ((n === 'href' || n === 'src' || n === 'xlink:href') &&
+          (v.startsWith('javascript:') || v.startsWith('data:') || v.startsWith('vbscript:'))) {
+        el.removeAttribute(a.name);
+      }
+    });
+  });
+  return t.innerHTML;
+}

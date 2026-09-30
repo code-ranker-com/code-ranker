@@ -5,7 +5,7 @@
 
 function renderTooltip(label, data) {
   const d = typeof data === 'string' ? JSON.parse(data) : data;
-  return `<div class="tt-title">${label}<span class="tt-count">${d.count} nodes</span></div>
+  return `<div class="tt-title">${escHtml(label)}<span class="tt-count">${d.count} nodes</span></div>
 <table class="tt-tbl">
 <thead><tr><th>stat</th><th>value</th></tr></thead>
 <tbody>

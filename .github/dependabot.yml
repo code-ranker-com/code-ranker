@@ -1,0 +1,31 @@
+# Dependabot keeps dependencies fresh across every ecosystem this repo uses.
+# Minor/patch bumps are grouped into one PR per ecosystem to cut noise; majors
+# (which usually need a manual migration) come as their own PRs.
+version: 2
+updates:
+  # Rust workspace (root Cargo.toml + all member crates).
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      cargo-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Dockerfile base images (builder + distroless runtime). Pins are
+  # `image:tag@sha256:…`, so Dependabot bumps the digest when the tag moves.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # GitHub Actions in .github/workflows/**. SHA pins carry a `# vX` comment,
+  # which Dependabot uses to bump the pin to the latest release's SHA.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
